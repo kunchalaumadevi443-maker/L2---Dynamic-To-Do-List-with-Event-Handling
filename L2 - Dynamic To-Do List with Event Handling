@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic To-Do List</title>
+</head>
+<body>
+
+    <input type="text" id="task-input" placeholder="Enter your task">
+    <button id="add-task">Add Task</button>
+
+    <ul id="task-list"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
+let input = document.getElementById("task-input");
+let addBtn = document.getElementById("add-task");
+let taskList = document.getElementById("task-list");
+
+addBtn.addEventListener("click", function () {
+    let taskText = input.value.trim();
+
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.textContent = taskText;
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.style.marginLeft = "10px";
+
+    deleteBtn.addEventListener("click", function () {
+        taskList.removeChild(li);
+    });
+
+    let completeBtn = document.createElement("button");
+    completeBtn.textContent = "Complete";
+    completeBtn.style.marginLeft = "10px";
+
+    completeBtn.addEventListener("click", function () {
+        li.style.textDecoration = "line-through";
+        li.style.color = "gray";
+    });
+
+    li.appendChild(deleteBtn);
+    li.appendChild(completeBtn);
+
+    taskList.appendChild(li);
+
+    input.value = ""; // clear input field
+});
